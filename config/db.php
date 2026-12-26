@@ -1,8 +1,10 @@
+
 <?php
-$host = "localhost";
-$dbname = "blog_platform";
-$username = "root";
-$password = "";
+
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'blog_platform';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASS') ?: '';
 
 try {
     $conn = new PDO(
@@ -15,10 +17,11 @@ try {
             PDO::ATTR_EMULATE_PREPARES => false
         ]
     );
+
 } catch (PDOException $e) {
-    // Keep connection details out of the browser; record them in the PHP error log.
-    error_log('BlogHub database connection error: ' . $e->getMessage());
+
+    error_log("Database connection failed: " . $e->getMessage());
+
     http_response_code(500);
-    exit('A database error occurred. Please try again later.');
+    exit("Unable to connect to the database. Please try again later.");
 }
-?>

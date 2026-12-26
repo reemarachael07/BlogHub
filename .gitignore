@@ -1,21 +1,22 @@
 
-# Environment and private configuration
+# Environment files and secrets
 .env
 .env.*
 !.env.example
+
+# Private configuration
+config/local.php
+
+# Editor files
+.vscode/
+.idea/
 
 # Operating system files
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Editor settings
-.vscode/
-.idea/
-
-# Temporary files and logs
+# Temporary files
 *.log
 *.tmp
-
-# Local database backups
 *.bak
